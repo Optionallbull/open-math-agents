@@ -126,4 +126,12 @@ theorem exclude_large_pair (a b k t z : Nat) (ha : 2 ≤ a) (hab : a + 1 ≤ b)
   have hpos : 0 < (a ^ (k + 3)) ^ 2 := Nat.pow_pos (Nat.pow_pos (by omega))
   omega
 
+theorem odd_lower_factor_bound (s w : Nat) (h : 2 * w ≤ s) :
+    s ^ 2 ≤ 4 * ((s - w) ^ 2 + w ^ 2) := by
+  have hstep : s ≤ 2 * (s - w) := by omega
+  have hpow := Nat.pow_le_pow_left hstep 2
+  rw [Nat.mul_pow] at hpow
+  change s ^ 2 ≤ 4 * (s - w) ^ 2 at hpow
+  omega
+
 end A232616
