@@ -85,4 +85,18 @@ theorem strictly_between_squares (a h : Nat) (hh : 0 < h) (ha : h ≤ a) :
   rw [hnext]
   omega
 
+theorem exclude_normalized_pair (a b k t : Nat) (ha : 2 ≤ a) (hab : a + 1 ≤ b)
+    (hsize : t * t < a ^ (k + 3))
+    (hclose : b ^ (k + 3) ≤ a ^ (k + 3) + 4 * (t + 1)) : False := by
+  have hc : 1 ≤ a ^ k := by
+    simpa using Nat.pow_le_pow_left (by omega : 1 ≤ a) k
+  have hnorm : a ^ (k + 3) = a * a * a * a ^ k := by
+    rw [Nat.pow_add a k 3]
+    simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]
+    grind
+  have hsize' : t * t < a * a * a * a ^ k := hnorm ▸ hsize
+  have hlarge := normalized_gap a (a ^ k) t ha hc hsize'
+  have hgap := power_gap a b k hab
+  omega
+
 end A232616
