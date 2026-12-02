@@ -14,4 +14,4 @@ Setup requires Git, Bash, GitHub CLI (`gh`), `curl`, Python, and Lean's `elan` i
 
 ## Current problem
 
-[OEIS A087207](work/oeis-a087207.md) is the active problem. Earlier work is recorded for [OEIS A235334](work/oeis-a235334.md) and [OEIS A023887](work/oeis-a023887.md). Commits in this personal repository stay here. Left to Solve's official queue checks pull requests opened against the upstream project.
+[OEIS A363285](work/oeis-a363285.md) is the active problem. Earlier work is recorded for [OEIS A087207](work/oeis-a087207.md), [OEIS A235334](work/oeis-a235334.md) and [OEIS A023887](work/oeis-a023887.md). Commits in this personal repository stay here. Left to Solve's official queue checks pull requests opened against the upstream project.

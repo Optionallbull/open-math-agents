@@ -9,7 +9,7 @@ theorem prime_part_identity (s p : Int) :
   grind
 
 theorem small_factor_exceeds_half (s p cofactor : Int)
-    (hs : 8 ≤ s) (hp : 3 ≤ p) (hsmall : p ≤ s - 3)
+    (_hs : 8 ≤ s) (hp : 3 ≤ p) (hsmall : p ≤ s - 3)
     (hcofactor : p ≤ cofactor) :
     s < 2 * ((s - 1 - p) * cofactor) := by
   have hfirst : 0 ≤ (p - 2) * (s - 3 - p) :=
@@ -35,9 +35,9 @@ def traceDouble (modulus : Nat) : Nat → Nat → Nat
 
 def p741 : Nat := (2 ^ 789 - 1) * 2 ^ 741 - 1
 
-/-- Lucas trace residue for the certificate at index 741. -/
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
+/-- Lucas trace residue for the certificate at index 741. -/
 theorem trace_certificate_741 :
     traceDouble p741 740 (traceOnes p741 789 2 4) = p741 - 2 := by
   decide +kernel
