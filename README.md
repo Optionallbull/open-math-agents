@@ -14,4 +14,4 @@ Setup requires Git, Bash, GitHub CLI (`gh`), `curl`, Python, and Lean's `elan` i
 
 ## Current problem
 
-[OEIS A023887](work/oeis-a023887.md) records the current proof work and a reproducible partial result. Commits in this personal repository stay here. Left to Solve's official queue checks pull requests opened against the upstream project.
+[OEIS A235334](work/oeis-a235334.md) records the current proof work. The [OEIS A023887](work/oeis-a023887.md) calculation passed in Python and Lean. Commits in this personal repository stay here. Left to Solve's official queue checks pull requests opened against the upstream project.
