@@ -78,4 +78,10 @@ theorem quartic_gap_upper (t z lower : Nat) (hsize : 64 * z ^ 3 ≤ t)
   rw [Nat.mul_pow] at hpow
   exact Nat.le_trans hsize' (by simpa using hpow)
 
+theorem strictly_between_squares (a h : Nat) (hh : 0 < h) (ha : h ≤ a) :
+    a * a < a * a + 2 * h ∧ a * a + 2 * h < (a + 1) * (a + 1) := by
+  have hnext : (a + 1) * (a + 1) = a * a + 2 * a + 1 := by grind
+  rw [hnext]
+  omega
+
 end A232616
