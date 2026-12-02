@@ -74,4 +74,43 @@ theorem first_pair_certificate_checks :
       [(2, 227, 127), (5, 53, 2), (7, 32, 2), (11, 22, 2)] = true := by
   decide +kernel
 
+/-- A two-sided balance bound implies the short-pair cube inequality. -/
+theorem balanced_implies_short (x y : Nat) (hsize : 13824 ≤ x * y)
+    (hx : x * x ≤ 2 * (x * y)) (hy : y * y ≤ 2 * (x * y)) :
+    (x + y + 1) ^ 3 ≤ (x * y) ^ 2 := by
+  have hxpos : 0 < x := by
+    by_cases h : 0 < x
+    · exact h
+    · have hx0 : x = 0 := by omega
+      simp [hx0] at hsize
+  have hsum : (x + y) * (x + y) ≤ 6 * (x * y) := by
+    have hsplit : (x + y) * (x + y) = x * x + 2 * (x * y) + y * y := by
+      grind
+    rw [hsplit]
+    omega
+  have hgap : x + y + 1 ≤ 2 * (x + y) := by omega
+  have hgap2 := Nat.mul_le_mul hgap hgap
+  have hscaled : (2 * (x + y)) * (2 * (x + y)) = 4 * ((x + y) * (x + y)) := by
+    grind
+  rw [hscaled] at hgap2
+  have hsquare : (x + y + 1) ^ 2 ≤ 24 * (x * y) := by
+    rw [Nat.pow_succ, Nat.pow_one]
+    omega
+  have hcubes := Nat.pow_le_pow_left hsquare 3
+  have hlimit : (24 * (x * y)) ^ 3 ≤ ((x * y) ^ 2) ^ 2 := by
+    rw [Nat.mul_pow, ← Nat.pow_mul]
+    change 13824 * (x * y) ^ 3 ≤ (x * y) ^ 4
+    rw [Nat.pow_succ (x * y) 3, Nat.mul_comm ((x * y) ^ 3) (x * y)]
+    exact Nat.mul_le_mul_right ((x * y) ^ 3) hsize
+  have hpow : ((x + y + 1) ^ 3) ^ 2 ≤ ((x * y) ^ 2) ^ 2 := by
+    have heq : ((x + y + 1) ^ 3) ^ 2 = ((x + y + 1) ^ 2) ^ 3 := by
+      rw [← Nat.pow_mul, ← Nat.pow_mul]
+    rw [heq]
+    exact Nat.le_trans hcubes hlimit
+  by_cases h : (x + y + 1) ^ 3 ≤ (x * y) ^ 2
+  · exact h
+  · have hstrict : (x * y) ^ 2 < (x + y + 1) ^ 3 := by omega
+    have hrev := Nat.pow_lt_pow_left hstrict (by decide : (2 : Nat) ≠ 0)
+    omega
+
 end A055487
