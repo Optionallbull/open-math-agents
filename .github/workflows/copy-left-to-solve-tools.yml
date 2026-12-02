@@ -1,0 +1,37 @@
+name: Copy official Left to Solve tools
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/copy-left-to-solve-tools.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: copy-left-to-solve-tools
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Copy the upstream scripts and notices
+        shell: bash
+        run: |
+          upstream=https://github.com/lefttosolve2/open-math-agents.git
+          revision=$(git ls-remote --exit-code "$upstream" refs/heads/main | cut -f 1)
+          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+          for path in tools/oma.sh tools/check.sh tools/lint.py LICENSE NOTICE; do
+            destination="tools/upstream/$path"
+            mkdir -p "$(dirname "$destination")"
+            curl --fail --silent --show-error --location --max-time 40 --retry 2 \
+              "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$revision/$path" \
+              --output "$destination"
+          done
+          printf '%s\n' "$revision" > tools/upstream/REVISION
+          git add tools/upstream
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Copy official Left to Solve tools'
+            git push origin HEAD:main
+          fi
