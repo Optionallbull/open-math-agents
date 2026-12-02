@@ -99,4 +99,31 @@ theorem exclude_normalized_pair (a b k t : Nat) (ha : 2 ≤ a) (hab : a + 1 ≤ 
   have hgap := power_gap a b k hab
   omega
 
+theorem even_quartic_identity (d u z : Int) :
+    (2 * d * u) ^ 4 + 4 * (d * z) ^ 4 =
+      4 * d ^ 4 * (2 * u * u - 2 * u * z + z * z) *
+        (2 * u * u + 2 * u * z + z * z) := by
+  simp only [Int.pow_succ, Int.pow_zero, Int.one_mul]
+  grind
+
+theorem exclude_large_pair (a b k t z : Nat) (ha : 2 ≤ a) (hab : a + 1 ≤ b)
+    (hsize : 64 * z ^ 3 ≤ t) (hlower : t ^ 2 ≤ 4 * a ^ (k + 3))
+    (hclose : b ^ (k + 3) ≤ a ^ (k + 3) + 4 * t * z) : False := by
+  have hc : 1 ≤ a ^ k := by
+    simpa using Nat.pow_le_pow_left (by omega : 1 ≤ a) k
+  have hnorm : a * a * a * a ^ k = a ^ (k + 3) := by
+    rw [Nat.pow_add a k 3]
+    simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]
+    grind
+  have hstep := power_gap a b k hab
+  have hsplit : (3 * a * a + 3 * a + 1) * a ^ k =
+      3 * a * a * a ^ k + (3 * a + 1) * a ^ k := by grind
+  rw [hsplit] at hstep
+  have hgap : 3 * a * a * a ^ k ≤ 4 * t * z := by omega
+  have hbig := cubic_power_gap a (a ^ k) (4 * t * z) hc hgap
+  rw [hnorm] at hbig
+  have hsmall := quartic_gap_upper t z (a ^ (k + 3)) hsize hlower
+  have hpos : 0 < (a ^ (k + 3)) ^ 2 := Nat.pow_pos (Nat.pow_pos (by omega))
+  omega
+
 end A232616
