@@ -1,0 +1,81 @@
+import Lean
+
+set_option autoImplicit false
+
+namespace A232616
+
+theorem quartic_identity (t z : Int) :
+    t ^ 4 + 4 * z ^ 4 =
+      (t * t - 2 * t * z + 2 * z * z) * (t * t + 2 * t * z + 2 * z * z) := by
+  simp only [Int.pow_succ, Int.pow_zero, Int.one_mul]
+  grind
+
+theorem power_gap (a b k : Nat) (hab : a + 1 ≤ b) :
+    a ^ (k + 3) + (3 * a * a + 3 * a + 1) * a ^ k ≤ b ^ (k + 3) := by
+  have hpoly : a ^ 3 + (3 * a * a + 3 * a + 1) = (a + 1) ^ 3 := by
+    simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]
+    grind
+  have hc := Nat.pow_le_pow_left hab 3
+  have hk := Nat.pow_le_pow_left (by omega : a ≤ b) k
+  calc
+    a ^ (k + 3) + (3 * a * a + 3 * a + 1) * a ^ k =
+      (a ^ 3 + (3 * a * a + 3 * a + 1)) * a ^ k := by
+        rw [Nat.pow_add a k 3, Nat.add_mul, Nat.mul_comm (a ^ 3) (a ^ k)]
+    _ = (a + 1) ^ 3 * a ^ k := by rw [hpoly]
+    _ ≤ b ^ 3 * b ^ k := Nat.mul_le_mul hc hk
+    _ = b ^ (k + 3) := by rw [Nat.pow_add b k 3, Nat.mul_comm (b ^ k) (b ^ 3)]
+
+theorem normalized_gap (a c t : Nat) (ha : 2 ≤ a) (hc : 1 ≤ c)
+    (hpower : t * t < a * a * a * c) :
+    4 * (t + 1) < (3 * a * a + 3 * a + 1) * c := by
+  have hac : 2 ≤ a * c := by
+    simpa using Nat.mul_le_mul ha hc
+  have hcoef : 16 ≤ 9 * (a * c) := by omega
+  have hmul := Nat.mul_le_mul_right (a * a * a * c) hcoef
+  have hnorm : (9 * (a * c)) * (a * a * a * c) =
+      (3 * a * a * c) * (3 * a * a * c) := by grind
+  rw [hnorm] at hmul
+  have hlarge := Nat.lt_of_lt_of_le
+    (Nat.mul_lt_mul_of_pos_left hpower (by decide : 0 < (16 : Nat))) hmul
+  have hsmall : (4 * t) * (4 * t) = 16 * (t * t) := by grind
+  rw [← hsmall] at hlarge
+  have hlt : 4 * t < 3 * a * a * c := by
+    by_cases h : 4 * t < 3 * a * a * c
+    · exact h
+    · have hle : 3 * a * a * c ≤ 4 * t := by omega
+      exact (Nat.not_le_of_lt hlarge (Nat.mul_le_mul hle hle)).elim
+  have htail : 4 ≤ (3 * a + 1) * c := by
+    simpa using Nat.mul_le_mul (by omega : 4 ≤ 3 * a + 1) hc
+  have hsplit : (3 * a * a + 3 * a + 1) * c =
+      3 * a * a * c + (3 * a + 1) * c := by grind
+  rw [hsplit]
+  omega
+
+theorem cubic_power_gap (a c gap : Nat) (hc : 1 ≤ c)
+    (hgap : 3 * a * a * c ≤ gap) :
+    27 * (a * a * a * c) ^ 2 ≤ gap ^ 3 := by
+  have hpow := Nat.pow_le_pow_left hgap 3
+  have hnorm : (3 * a * a * c) ^ 3 = 27 * (a * a * a * c) ^ 2 * c := by
+    simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]
+    grind
+  rw [hnorm] at hpow
+  have hm := Nat.mul_le_mul_left (27 * (a * a * a * c) ^ 2) hc
+  exact Nat.le_trans (by simpa using hm) hpow
+
+theorem quartic_gap_upper (t z lower : Nat) (hsize : 64 * z ^ 3 ≤ t)
+    (hlower : t ^ 2 ≤ 4 * lower) :
+    (4 * t * z) ^ 3 ≤ 16 * lower ^ 2 := by
+  have hsize' := Nat.mul_le_mul_right (t ^ 3) hsize
+  have hnorm : 64 * z ^ 3 * t ^ 3 = (4 * t * z) ^ 3 := by
+    simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]
+    grind
+  rw [hnorm] at hsize'
+  have hright : t * t ^ 3 = (t ^ 2) ^ 2 := by
+    simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul]
+    grind
+  rw [hright] at hsize'
+  have hpow := Nat.pow_le_pow_left hlower 2
+  rw [Nat.mul_pow] at hpow
+  exact Nat.le_trans hsize' (by simpa using hpow)
+
+end A232616
