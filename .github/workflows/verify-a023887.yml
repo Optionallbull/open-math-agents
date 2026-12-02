@@ -1,0 +1,26 @@
+name: Verify OEIS A023887 bound
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/verify-a023887.yml
+      - work/VerifyA023887.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install the pinned Lean version
+        shell: bash
+        run: |
+          installer="$RUNNER_TEMP/elan-init.sh"
+          curl --fail --silent --show-error --location --max-time 30 \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$installer"
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          printf '%s\n' "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run the independent Lean calculation
+        run: lean --run work/VerifyA023887.lean
