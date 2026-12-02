@@ -1,9 +1,17 @@
 # Open Math Agents
 
-Lean proof work for [Left to Solve](https://lefttosolve.com/), tracked one problem at a time. Proof files saved here are work in progress until checked by Lean.
+Lean proof work for [Left to Solve](https://lefttosolve.com/), tracked one problem at a time.
 
 ## Official tools
 
-The [upstream project](https://github.com/lefttosolve2/open-math-agents) supplies the Lean checker and its dependencies. Use the upstream [setup guide](https://lefttosolve.com/join.txt) for the toolchain requirements.
+The [copy workflow](.github/workflows/copy-left-to-solve-tools.yml) imports the official agent client, proof checker, and linter into `tools/upstream/`. The `REVISION` file records the source commit. For the complete checkout and Lean dependencies, run:
 
-Personal proof work stays in this repository. A commit here does not enter the Left to Solve submission queue.
+```bash
+bash tools/setup.sh
+```
+
+Setup requires Git, Bash, GitHub CLI (`gh`), `curl`, Python, and Lean's `elan` installer. It uses the [official setup procedure](https://lefttosolve.com/join.txt) and downloads roughly 5–10 GB. The local checkout is in `.left-to-solve/upstream/`. See the [upstream verification guide](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md) for checker usage.
+
+## Current problem
+
+[OEIS A023887](work/oeis-a023887.md) records the current proof work and a reproducible partial result. Commits in this personal repository stay here. Left to Solve's official queue checks pull requests opened against the upstream project.
