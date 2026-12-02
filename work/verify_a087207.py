@@ -35,6 +35,12 @@ def verify():
         raise RuntimeError('The quotient must contain a third distinct prime')
     print(f'Fermat prime indices verified. The remaining quotient has {remaining.bit_length()} bits.')
 
+    if primes[20] != 73 or primes[6] != 17 or primes[6206] != 61_681:
+        raise RuntimeError('Incorrect prime index in the spacing-three calculation')
+    if 17 * 61_681 != (1 << 20) + 1 or 6207 - 7 != 8 * 5**2 * 31:
+        raise RuntimeError('Incorrect factorization in the spacing-three calculation')
+    print('Spacing-three arithmetic verified: index gap 6200, odd part 775.')
+
 
 if __name__ == '__main__':
     verify()
