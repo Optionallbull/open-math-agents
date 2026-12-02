@@ -20,7 +20,8 @@ theorem power_gap (a b k : Nat) (hab : a + 1 ≤ b) :
   calc
     a ^ (k + 3) + (3 * a * a + 3 * a + 1) * a ^ k =
       (a ^ 3 + (3 * a * a + 3 * a + 1)) * a ^ k := by
-        rw [Nat.pow_add a k 3, Nat.add_mul, Nat.mul_comm (a ^ 3) (a ^ k)]
+        rw [Nat.pow_add a k 3]
+        grind
     _ = (a + 1) ^ 3 * a ^ k := by rw [hpoly]
     _ ≤ b ^ 3 * b ^ k := Nat.mul_le_mul hc hk
     _ = b ^ (k + 3) := by rw [Nat.pow_add b k 3, Nat.mul_comm (b ^ k) (b ^ 3)]
