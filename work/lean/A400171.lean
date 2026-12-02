@@ -26,8 +26,9 @@ theorem five_repeated_exponents (s2 s3 exponent tail quotient : Nat)
       (exponent = 3 ∧ s2 = 0 ∧ s3 = 1) ∨
       (exponent = 4 ∧ s2 = 1 ∧ s3 = 0) := by
   have hmod : (s2 + 2 * s3 + 6 * exponent) % 5 = 0 := by
-    rw [← prefix_residue 5 (s2 + 2 * s3) 6 exponent tail, h]
-    simp
+    have hprefix := prefix_residue 5 (s2 + 2 * s3) 6 exponent tail
+    rw [Nat.mul_comm exponent 6, h] at hprefix
+    simpa using hprefix.symm
   have hs2 : s2 = 0 ∨ s2 = 1 := by omega
   have hs3 : s3 = 0 ∨ s3 = 1 := by omega
   have hexp : exponent = 2 ∨ exponent = 3 ∨ exponent = 4 := by omega
