@@ -11,25 +11,6 @@ theorem prefix_residue (p earlier weight exponent tail : Nat) :
   simp
 
 
-/-- Once the contribution of smaller primes is fixed, a weight coprime to the
-modulus permits at most one exponent below that modulus whose prefix vanishes. -/
-theorem prefix_exponent_unique
-    (p earlier weight e f : Nat)
-    (hcoprime : Nat.gcd p weight = 1)
-    (he : (earlier + e * weight) % p = 0)
-    (hf : (earlier + f * weight) % p = 0)
-    (helt : e < p) (hflt : f < p) : e = f := by
-  have hsum :
-      Nat.ModEq p (earlier + e * weight) (earlier + f * weight) := by
-    change (earlier + e * weight) % p = (earlier + f * weight) % p
-    rw [he, hf]
-  have hmul : Nat.ModEq p (e * weight) (f * weight) :=
-    Nat.ModEq.add_left_cancel' earlier hsum
-  have hef : Nat.ModEq p e f :=
-    Nat.ModEq.cancel_right_of_coprime hcoprime hmul
-  change e % p = f % p at hef
-  rwa [Nat.mod_eq_of_lt helt, Nat.mod_eq_of_lt hflt] at hef
-
 theorem derivative_residue (p exponent cofactor tail : Nat) :
     (exponent * cofactor + p * tail) % p =
       (exponent * cofactor) % p := by
@@ -91,5 +72,80 @@ theorem seven_repeated_exponents
     rcases he5 with rfl | rfl | rfl | rfl | rfl <;>
     rcases he7 with rfl | rfl | rfl | rfl | rfl <;>
     simp_all
+
+
+def elevenPatterns : List (Nat × Nat × Nat × Nat × Nat) := [
+  (3, 0, 0, 0, 1),
+  (5, 0, 0, 1, 0),
+  (8, 0, 0, 1, 1),
+  (6, 0, 0, 1, 4),
+  (9, 0, 1, 0, 0),
+  (5, 0, 1, 0, 6),
+  (3, 0, 1, 1, 0),
+  (6, 0, 1, 1, 1),
+  (2, 0, 1, 3, 0),
+  (5, 0, 1, 3, 1),
+  (3, 0, 1, 3, 4),
+  (10, 1, 0, 0, 0),
+  (2, 1, 0, 0, 1),
+  (8, 1, 0, 0, 3),
+  (4, 1, 0, 1, 0),
+  (7, 1, 0, 1, 1),
+  (8, 1, 0, 4, 0),
+  (8, 1, 1, 0, 0),
+  (3, 1, 1, 0, 2),
+  (2, 1, 1, 1, 0),
+  (5, 1, 1, 1, 1),
+  (9, 1, 1, 1, 6),
+  (7, 1, 1, 2, 0),
+  (10, 1, 1, 2, 1),
+  (5, 1, 1, 2, 3)
+]
+
+/-- If 11 is repeated in an equality case, the preceding restrictions and
+the prefix congruence modulo 11 leave exactly these 25 exponent profiles.
+Tuple order is (v₁₁, v₂, v₃, v₅, v₇). -/
+set_option maxHeartbeats 0 in
+theorem eleven_repeated_exponents
+    (e2 e3 e5 e7 e11 tail quotient : Nat)
+    (h2 : e2 ≤ 1) (h3 : e3 ≤ 1) (h5bound : e5 < 5) (h7bound : e7 < 7)
+    (h11lo : 2 ≤ e11) (h11hi : e11 < 11)
+    (h5 : 2 ≤ e5 →
+      (e5 = 2 ∧ e2 = 1 ∧ e3 = 1) ∨
+      (e5 = 3 ∧ e2 = 0 ∧ e3 = 1) ∨
+      (e5 = 4 ∧ e2 = 1 ∧ e3 = 0))
+    (h7 : 2 ≤ e7 →
+      (e7 = 2 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 0) ∨
+      (e7 = 3 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 1) ∨
+      (e7 = 3 ∧ e2 = 1 ∧ e3 = 0 ∧ e5 = 0) ∨
+      (e7 = 3 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 2) ∨
+      (e7 = 4 ∧ e2 = 0 ∧ e3 = 0 ∧ e5 = 1) ∨
+      (e7 = 4 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 3) ∨
+      (e7 = 5 ∧ e2 = 1 ∧ e3 = 0 ∧ e5 = 4) ∨
+      (e7 = 6 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 0) ∨
+      (e7 = 6 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 1))
+    (h : e2 + 2 * e3 + 6 * e5 + 30 * e7 + 210 * e11 + 11 * tail =
+      11 * quotient) :
+    (e11, e2, e3, e5, e7) ∈ elevenPatterns := by
+  have hmod : (e2 + 2 * e3 + 6 * e5 + 30 * e7 + 210 * e11) % 11 = 0 := by
+    have hprefix :=
+      prefix_residue 11 (e2 + 2 * e3 + 6 * e5 + 30 * e7) 210 e11 tail
+    rw [Nat.mul_comm e11 210, h] at hprefix
+    simpa using hprefix.symm
+  have he2 : e2 = 0 ∨ e2 = 1 := by omega
+  have he3 : e3 = 0 ∨ e3 = 1 := by omega
+  have he5 : e5 = 0 ∨ e5 = 1 ∨ e5 = 2 ∨ e5 = 3 ∨ e5 = 4 := by omega
+  have he7 : e7 = 0 ∨ e7 = 1 ∨ e7 = 2 ∨ e7 = 3 ∨ e7 = 4 ∨ e7 = 5 ∨ e7 = 6 := by
+    omega
+  have he11 :
+      e11 = 2 ∨ e11 = 3 ∨ e11 = 4 ∨ e11 = 5 ∨ e11 = 6 ∨
+      e11 = 7 ∨ e11 = 8 ∨ e11 = 9 ∨ e11 = 10 := by
+    omega
+  rcases he2 with rfl | rfl <;>
+    rcases he3 with rfl | rfl <;>
+    rcases he5 with rfl | rfl | rfl | rfl | rfl <;>
+    rcases he7 with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    rcases he11 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp_all [elevenPatterns]
 
 end A400171
