@@ -290,6 +290,26 @@ def thirteenPatterns : List (Nat × Nat × Nat × Nat × Nat × Nat) := [
   (6, 5, 1, 1, 2, 3)
 ]
 
+
+/-- The explicit factor-13 list has the claimed size and contains no
+duplicate exponent profiles. -/
+theorem thirteen_patterns_length : thirteenPatterns.length = 73 := by
+  decide
+
+set_option maxRecDepth 100000 in
+theorem thirteen_patterns_nodup : thirteenPatterns.Nodup := by
+  decide
+
+/-- For the factor 13, the primorial weight 2310 has inverse 3 modulo 13,
+so a fixed lower-prime prefix determines at most one exponent below 13. -/
+theorem thirteen_prefix_exponent_unique
+    (earlier e f : Nat) (he : e < 13) (hf : f < 13)
+    (heq : (earlier + e * 2310) % 13 = 0)
+    (hfq : (earlier + f * 2310) % 13 = 0) :
+    e = f := by
+  exact prefix_exponent_unique 13 earlier 2310 3 e f
+    (by decide) he hf (by decide) heq hfq
+
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 100000 in
 /-- If 13 is repeated in an equality case, the restrictions through 11
