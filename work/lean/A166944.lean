@@ -8,13 +8,13 @@ theorem even_offset (n b : Nat) (hn : 1 ≤ n) (hb : 1 ≤ b) :
     n.gcd (n - 1 + b) = n.gcd (b - 1) := by
   have h : n - 1 + b = (b - 1) + n := by omega
   rw [h]
-  simpa using Nat.gcd_add_mul_right_right n (b - 1) 1
+  simp
 
 theorem odd_offset (n b : Nat) (hn : 2 ≤ n) :
     (n - 2).gcd (n - 1 + b) = (n - 2).gcd (b + 1) := by
   have h : n - 1 + b = (b + 1) + (n - 2) := by omega
   rw [h]
-  simpa using Nat.gcd_add_mul_right_right (n - 2) (b + 1) 1
+  simp
 
 theorem unit_preserves_offset (n b : Nat) (hn : 1 ≤ n) :
     n - 1 + b + 1 - n = b := by
