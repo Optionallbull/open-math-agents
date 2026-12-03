@@ -27,12 +27,20 @@ theorem prefix_exponent_unique
     (hfq : (earlier + f * weight) % p = 0) :
     e = f := by
   have heq' : (earlier % p + (e * weight) % p) % p = 0 := by
-    simpa only [Nat.add_mod] using heq
+    rw [← Nat.add_mod]
+    exact heq
   have hfq' : (earlier % p + (f * weight) % p) % p = 0 := by
-    simpa only [Nat.add_mod] using hfq
+    rw [← Nat.add_mod]
+    exact hfq
   have ha : earlier % p < p := Nat.mod_lt earlier hp
   have hew : (e * weight) % p < p := Nat.mod_lt (e * weight) hp
   have hfw : (f * weight) % p < p := Nat.mod_lt (f * weight) hp
+  have hediv :=
+    Nat.mod_add_div (earlier % p + (e * weight) % p) p
+  have hfdiv :=
+    Nat.mod_add_div (earlier % p + (f * weight) % p) p
+  rw [heq'] at hediv
+  rw [hfq'] at hfdiv
   have hweighted : (e * weight) % p = (f * weight) % p := by
     omega
   have cancel (x : Nat) (hx : x < p) :
