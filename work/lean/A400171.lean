@@ -102,10 +102,10 @@ def elevenPatterns : List (Nat × Nat × Nat × Nat × Nat) := [
   (5, 1, 1, 2, 3)
 ]
 
+set_option maxHeartbeats 0 in
 /-- If 11 is repeated in an equality case, the preceding restrictions and
 the prefix congruence modulo 11 leave exactly these 25 exponent profiles.
 Tuple order is (v₁₁, v₂, v₃, v₅, v₇). -/
-set_option maxHeartbeats 0 in
 theorem eleven_repeated_exponents
     (e2 e3 e5 e7 e11 tail quotient : Nat)
     (h2 : e2 ≤ 1) (h3 : e3 ≤ 1) (h5bound : e5 < 5) (h7bound : e7 < 7)
