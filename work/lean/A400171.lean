@@ -20,12 +20,12 @@ theorem prefix_exponent_unique
     (hf : (earlier + f * weight) % p = 0)
     (helt : e < p) (hflt : f < p) : e = f := by
   have hsum :
-      earlier + e * weight ≡ earlier + f * weight [MOD p] := by
+      Nat.ModEq p (earlier + e * weight) (earlier + f * weight) := by
     change (earlier + e * weight) % p = (earlier + f * weight) % p
     rw [he, hf]
-  have hmul : e * weight ≡ f * weight [MOD p] :=
+  have hmul : Nat.ModEq p (e * weight) (f * weight) :=
     Nat.ModEq.add_left_cancel' earlier hsum
-  have hef : e ≡ f [MOD p] :=
+  have hef : Nat.ModEq p e f :=
     Nat.ModEq.cancel_right_of_coprime hcoprime hmul
   change e % p = f % p at hef
   rwa [Nat.mod_eq_of_lt helt, Nat.mod_eq_of_lt hflt] at hef
