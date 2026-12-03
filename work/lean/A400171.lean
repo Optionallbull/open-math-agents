@@ -352,7 +352,10 @@ theorem thirteen_repeated_exponents
       rcases he13 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       simp_all [thirteenPatterns]
   · have h11profile := h11 he11
-    rcases he13 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      simp_all [elevenPatterns, thirteenPatterns]
+    simp [elevenPatterns] at h11profile
+    rcases h11profile with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h <;>
+      rcases h with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;>
+      rcases he13 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp_all [thirteenPatterns]
 
 end A400171
