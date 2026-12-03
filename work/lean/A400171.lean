@@ -13,7 +13,8 @@ theorem prefix_residue (p earlier weight exponent tail : Nat) :
 theorem derivative_residue (p exponent cofactor tail : Nat) :
     (exponent * cofactor + p * tail) % p =
       (exponent * cofactor) % p := by
-  simpa using prefix_residue p 0 cofactor exponent tail
+  have h := prefix_residue p 0 cofactor exponent tail
+  rwa [Nat.zero_add] at h
 
 theorem three_cannot_repeat (earlier tail quotient : Nat) (he : earlier ≤ 1) :
     earlier + 4 + 3 * tail ≠ 3 * quotient := by
