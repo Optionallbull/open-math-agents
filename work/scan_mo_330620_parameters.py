@@ -1,3 +1,4 @@
+import argparse
 from math import comb, gcd
 
 
@@ -28,11 +29,18 @@ def check(a, d, j, k):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--min-a", type=int, default=1)
+    parser.add_argument("--max-a", type=int, default=2)
+    parser.add_argument("--max-d", type=int, default=60)
+    parser.add_argument("--min-j", type=int, default=2)
+    parser.add_argument("--max-j", type=int, default=4)
+    args = parser.parse_args()
     cases = 0
     coefficients = 0
-    for a in range(1, 3):
-        for d in range(a, 61):
-            for j in range(2, 5):
+    for a in range(args.min_a, args.max_a + 1):
+        for d in range(a, args.max_d + 1):
+            for j in range(args.min_j, args.max_j + 1):
                 for k in range(j + 1, 2 * j):
                     if gcd(j, k) != 1:
                         continue
@@ -47,7 +55,8 @@ def main():
                         )
     print(
         f"Verified {cases} admissible tuples and {coefficients} coefficients "
-        "for 1 <= a <= 2, a <= b-a <= 60, 2 <= j < k < 2j, gcd(j,k)=1"
+        f"for {args.min_a} <= a <= {args.max_a}, a <= b-a <= {args.max_d}, "
+        f"{args.min_j} <= j <= {args.max_j}, j < k < 2j, gcd(j,k)=1"
     )
 
 
