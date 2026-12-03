@@ -257,6 +257,48 @@ theorem eleven_repeated_exponents
     simp_all [elevenPatterns]
 
 
+def elevenSingletonPatterns : List (Nat × Nat × Nat × Nat × Nat) := [
+  (3, 0, 0, 0, 1),
+  (5, 0, 0, 1, 0),
+  (8, 0, 0, 1, 1),
+  (6, 0, 0, 1, 4),
+  (9, 0, 1, 0, 0),
+  (5, 0, 1, 0, 6),
+  (3, 0, 1, 1, 0),
+  (6, 0, 1, 1, 1),
+  (2, 0, 1, 3, 0),
+  (5, 0, 1, 3, 1),
+  (3, 0, 1, 3, 4),
+  (10, 1, 0, 0, 0),
+  (2, 1, 0, 0, 1),
+  (8, 1, 0, 0, 3),
+  (4, 1, 0, 1, 0),
+  (7, 1, 0, 1, 1),
+  (8, 1, 0, 4, 0)
+]
+
+/-- The singleton-3 condition removes exactly the eight repeated-11
+profiles with both 2 and 3 present. -/
+theorem eleven_patterns_pruned_by_singleton_three
+    (e11 e2 e3 e5 e7 : Nat)
+    (h3single : e3 = 1 → (e2 + 2) % 3 ≠ 0)
+    (hprofiles : (e11, e2, e3, e5, e7) ∈ elevenPatterns) :
+    (e11, e2, e3, e5, e7) ∈ elevenSingletonPatterns := by
+  simp [elevenPatterns] at hprofiles
+  rcases hprofiles with hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase <;>
+    rcases hcase with ⟨rfl, rfl, rfl, rfl, rfl⟩ <;>
+    simp_all [elevenSingletonPatterns]
+
+theorem eleven_singleton_patterns_length :
+    elevenSingletonPatterns.length = 17 := by
+  decide
+
+set_option maxRecDepth 10000 in
+theorem eleven_singleton_patterns_nodup :
+    elevenSingletonPatterns.Nodup := by
+  decide
+
+
 def thirteenPatterns : List (Nat × Nat × Nat × Nat × Nat × Nat) := [
   (7, 1, 0, 0, 0, 0),
   (8, 1, 0, 0, 0, 1),
