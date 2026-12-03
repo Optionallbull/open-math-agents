@@ -139,6 +139,49 @@ theorem seven_repeated_exponents
     simp_all
 
 
+/-- Adding the necessary condition for a singleton factor 3 removes the
+first of the three repeated-5 profiles. -/
+theorem five_repeated_exponents_with_singletons
+    (s2 s3 exponent tail quotient : Nat)
+    (h2 : s2 ≤ 1) (h3 : s3 ≤ 1) (he : 2 ≤ exponent) (hp : exponent < 5)
+    (h3single : s3 = 1 → (s2 + 2) % 3 ≠ 0)
+    (h : s2 + 2 * s3 + 6 * exponent + 5 * tail = 5 * quotient) :
+    (exponent = 3 ∧ s2 = 0 ∧ s3 = 1) ∨
+      (exponent = 4 ∧ s2 = 1 ∧ s3 = 0) := by
+  rcases five_repeated_exponents s2 s3 exponent tail quotient
+      h2 h3 he hp h with hcase | hcase | hcase
+  · rcases hcase with ⟨rfl, rfl, rfl⟩
+    have hbad := h3single rfl
+    simp at hbad
+  · exact Or.inl hcase
+  · exact Or.inr hcase
+
+
+/-- With the singleton-3 condition, only six of the nine repeated-7
+profiles survive.  Tuple order is (v₇, v₂, v₃, v₅). -/
+theorem seven_repeated_exponents_with_singletons
+    (e2 e3 e5 e7 tail quotient : Nat)
+    (h2 : e2 ≤ 1) (h3 : e3 ≤ 1) (h5bound : e5 < 5)
+    (h7lo : 2 ≤ e7) (h7hi : e7 < 7)
+    (h3single : e3 = 1 → (e2 + 2) % 3 ≠ 0)
+    (h5 : 2 ≤ e5 →
+      (e5 = 2 ∧ e2 = 1 ∧ e3 = 1) ∨
+      (e5 = 3 ∧ e2 = 0 ∧ e3 = 1) ∨
+      (e5 = 4 ∧ e2 = 1 ∧ e3 = 0))
+    (h : e2 + 2 * e3 + 6 * e5 + 30 * e7 + 7 * tail = 7 * quotient) :
+    (e7 = 3 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 1) ∨
+    (e7 = 3 ∧ e2 = 1 ∧ e3 = 0 ∧ e5 = 0) ∨
+    (e7 = 4 ∧ e2 = 0 ∧ e3 = 0 ∧ e5 = 1) ∨
+    (e7 = 4 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 3) ∨
+    (e7 = 5 ∧ e2 = 1 ∧ e3 = 0 ∧ e5 = 4) ∨
+    (e7 = 6 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 0) := by
+  rcases seven_repeated_exponents e2 e3 e5 e7 tail quotient
+      h2 h3 h5bound h7lo h7hi h5 h with
+      hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase | hcase <;>
+    rcases hcase with ⟨rfl, rfl, rfl, rfl⟩ <;>
+    simp_all
+
+
 def elevenPatterns : List (Nat × Nat × Nat × Nat × Nat) := [
   (3, 0, 0, 0, 1),
   (5, 0, 0, 1, 0),
