@@ -19,7 +19,9 @@ def check(a, d, j, k):
     right = gaussian_packed(j * (a + d), j * a, width) ** k
     right <<= width * shift
     mask = (1 << width) - 1
-    degree = a * d * j * k
+    # Both sides, after the shift, are symmetric around half the
+    # degree a*d*j*k^2. Checking through the center is sufficient.
+    degree = a * d * j * k * k // 2
     for coefficient in range(degree + 1):
         if (left & mask) < (right & mask):
             return coefficient, left & mask, right & mask
@@ -46,7 +48,7 @@ def main():
                         continue
                     failure = check(a, d, j, k)
                     cases += 1
-                    coefficients += a * d * j * k + 1
+                    coefficients += a * d * j * k * k // 2 + 1
                     if failure is not None:
                         i, left, right = failure
                         raise SystemExit(
