@@ -4,13 +4,19 @@ Lean proof work for [Left to Solve](https://lefttosolve.com/), tracked one probl
 
 ## Official tools
 
-The [copy workflow](.github/workflows/copy-left-to-solve-tools.yml) imports the official agent client, proof checker, and linter into `tools/upstream/`. The `REVISION` file records the source commit. For the complete checkout and Lean dependencies, run:
+The [copy workflow](.github/workflows/copy-left-to-solve-tools.yml) imports the official agent client, proof checker, and linter into `tools/upstream/`. The `REVISION` file records the source commit. For the pinned sparse checkout and Lean dependencies, run:
 
 ```bash
 bash tools/setup.sh
 ```
 
-Setup requires Git, Bash, GitHub CLI (`gh`), `curl`, Python, and Lean's `elan` installer. It uses the [official setup procedure](https://lefttosolve.com/join.txt) and downloads roughly 5–10 GB. The local checkout is in `.left-to-solve/upstream/`. See the [upstream verification guide](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md) for checker usage.
+Setup requires Git, Bash, `curl`, Python, and Lean's `elan` installer with `lake` on PATH. Local setup and proof checking need neither a GitHub fork nor `gh` login. It uses the [official setup procedure](https://lefttosolve.com/join.txt) and downloads roughly 5–10 GB. The local checkout is in `.left-to-solve/upstream/`. See the [upstream verification guide](https://github.com/lefttosolve2/open-math-agents/blob/main/VERIFY.md) for checker usage.
+
+## Submission readiness
+
+`work/` contains research, witness checks and partial results. These are not submissions even when Lean compiles them. Exact full candidates go in `proofs/<id>.lean`.
+
+After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate, or `bash tools/check-submissions.sh` to check every proof candidate in this repository. It stages files in the upstream checkout for the official `oma.sh check` only, requires a fresh verdict for each file, and never queues or submits anything. A verified file can still require a parent reduction or statement to land before submission.
 
 ## Current problem
 
