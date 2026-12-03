@@ -1,5 +1,6 @@
-"""Verify the conjecture for all admissible k with largest prime at most 73."""
+"""Run the exact finite checks used in the A400171 research note."""
 
+from argparse import ArgumentParser
 from math import isqrt
 
 
@@ -9,6 +10,66 @@ LIMIT = 73
 def primes_up_to(limit):
     return [n for n in range(2, limit + 1)
             if all(n % d for d in range(2, isqrt(n) + 1))]
+
+
+def verify_factor_count_bound():
+    """Check the finite part of the bound for at most 15 prime factors."""
+    factor_count = 15
+    cutoff = 2 ** (factor_count - 1)
+    weight = 1
+    checked = 0
+    for p in primes_up_to(16411):
+        if p > LIMIT:
+            if weight <= factor_count * p ** (factor_count - 1):
+                raise RuntimeError(f"Primorial bound failed at {p}")
+            checked += 1
+        if p > cutoff:
+            print(f"Primorial bound checked at {checked} primes through {p}.")
+            return
+        weight *= p
+    raise RuntimeError("No prime above the Bertrand induction threshold")
+
+
+def verify_squarefree_omissions(limit):
+    """Enumerate omissions whose product permits L(k) <= D(k)."""
+    primes = primes_up_to(limit)
+    primorial, derivative, logarithm = 1, 0, 0
+    weights = []
+    admitted = []
+    checked = 0
+
+    for i, p in enumerate(primes):
+        weight = primorial
+        weights.append(weight)
+        logarithm += weight
+        derivative = derivative * p + primorial
+        primorial *= p
+        max_omitted = derivative // weight
+        removable = [q for q in primes[:i] if q <= max_omitted]
+        derivative_terms = [primorial // q for q in removable]
+
+        def search(start, omitted, numerator, log_value):
+            nonlocal checked
+            checked += 1
+            divisor = omitted * log_value
+            if numerator >= divisor:
+                quotient, remainder = divmod(numerator, divisor)
+                if remainder == 0:
+                    if quotient != 1:
+                        raise RuntimeError(
+                            f"Squarefree counterexample: {primorial // omitted}, quotient {quotient}"
+                        )
+                    admitted.append(primorial // omitted)
+            for j in range(start, len(removable)):
+                new_omitted = omitted * removable[j]
+                if new_omitted > max_omitted:
+                    break
+                search(j + 1, new_omitted, numerator - derivative_terms[j], log_value - weights[j])
+
+        search(0, 1, derivative, logarithm)
+
+    print(f"All {checked} squarefree omission candidates checked through {primes[-1]}.")
+    print(f"Admitted squarefree inputs (all with quotient 1): {sorted(admitted)}.")
 
 
 def verify():
@@ -81,4 +142,13 @@ def verify():
 
 
 if __name__ == "__main__":
-    verify()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--squarefree-through", type=int, metavar="LIMIT")
+    args = parser.parse_args()
+    if args.squarefree_through is None:
+        verify_factor_count_bound()
+        verify()
+    elif args.squarefree_through < 2:
+        parser.error("--squarefree-through must be at least 2")
+    else:
+        verify_squarefree_omissions(args.squarefree_through)
