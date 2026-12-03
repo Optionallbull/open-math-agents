@@ -17,20 +17,12 @@ The internal extension counts of those eight-arcs are:
 - 3 eight-arcs omit two points of `T`; each extends to two of the three nine-arcs;
 - 21 eight-arcs omit one point of `T` and one point outside `T`; each extends only by restoring the outside point.
 
-Thus the extension histogram is `{1: 21, 2: 3}`, and there are 27 incidences between eight-arcs and nine-arcs inside `C`. This agrees with the reverse count `3 * 9 = 27`. The three unordered pairs of nine-arcs all intersect in an eight-arc and have union `C`.
+Thus the extension histogram is `{1: 21, 2: 3}`, and there are 27 incidences between eight-arcs and nine-arcs inside `C`. This agrees with the reverse count `3 * 9 = 27`.
 
-The standalone verifier enumerates every relevant subset:
+There are exactly three unordered pairs of distinct nine-arcs. Every pair has exactly one common eight-arc, its intersection contains eight points, and its union contains all ten points of `C`.
 
-```sh
-python3 work/verify_erdos723_one_triple.py
-```
+## Verification and boundary
 
-```text
-nine-arcs: 3
-eight-arcs: 24
-internal extension histogram: {1: 21, 2: 3}
-eight-to-nine incidences: 27
-pairs of nine-arcs with common eight-arc and union C: 3
-```
+`work/lean/Erdos723OneTriple.lean` enumerates the 1,024 subsets of the labelled ten-set and proves all counts above with ordinary kernel reduction and `by decide`. GitHub Actions run [47112667070](https://github.com/Optionallbull/open-math-agents/actions/runs/47112667070) compiled the file with Lean 4.33.1 and logged `Kernel checked work/lean/Erdos723OneTriple.lean`.
 
-This is an exact bounded computation and an elementary counting proof of the local lemma. It is not Lean-kernel verification and does not settle the complete order-12 target.
+This closes only the finite conditional subcase. It neither proves that such a ten-set occurs in a projective plane of order 12 nor rules out the plane. The exact Left to Solve root still requires one of the remaining global existential constructions (an order-12 plane seed, 11 mutually orthogonal Latin squares of order 12, or the Latin-square/partial-transversal construction). The local pair and incidence counts do not supply any of those constructions, so this branch has reached its precise endpoint.
