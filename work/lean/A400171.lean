@@ -213,4 +213,146 @@ theorem eleven_repeated_exponents
     rcases he11 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp_all [elevenPatterns]
 
+
+def thirteenPatterns : List (Nat × Nat × Nat × Nat × Nat × Nat) := [
+  (7, 1, 0, 0, 0, 0),
+  (8, 1, 0, 0, 0, 1),
+  (9, 3, 0, 0, 0, 1),
+  (8, 0, 0, 0, 1, 0),
+  (2, 1, 0, 0, 1, 0),
+  (4, 5, 0, 0, 1, 0),
+  (9, 0, 0, 0, 1, 1),
+  (3, 1, 0, 0, 1, 1),
+  (12, 0, 0, 0, 1, 4),
+  (6, 1, 0, 0, 1, 4),
+  (2, 6, 0, 0, 1, 4),
+  (7, 0, 0, 1, 0, 0),
+  (5, 9, 0, 1, 0, 0),
+  (8, 0, 0, 1, 0, 1),
+  (2, 1, 0, 1, 0, 1),
+  (7, 1, 0, 1, 0, 6),
+  (9, 5, 0, 1, 0, 6),
+  (2, 0, 0, 1, 1, 0),
+  (9, 1, 0, 1, 1, 0),
+  (10, 3, 0, 1, 1, 0),
+  (3, 0, 0, 1, 1, 1),
+  (10, 1, 0, 1, 1, 1),
+  (6, 6, 0, 1, 1, 1),
+  (5, 0, 0, 1, 1, 3),
+  (12, 1, 0, 1, 1, 3),
+  (5, 0, 0, 1, 3, 0),
+  (12, 1, 0, 1, 3, 0),
+  (6, 2, 0, 1, 3, 0),
+  (6, 0, 0, 1, 3, 1),
+  (2, 5, 0, 1, 3, 1),
+  (9, 0, 0, 1, 3, 4),
+  (3, 1, 0, 1, 3, 4),
+  (4, 3, 0, 1, 3, 4),
+  (10, 0, 1, 0, 0, 0),
+  (4, 1, 1, 0, 0, 0),
+  (2, 10, 1, 0, 0, 0),
+  (11, 0, 1, 0, 0, 1),
+  (5, 1, 1, 0, 0, 1),
+  (12, 2, 1, 0, 0, 1),
+  (7, 1, 1, 0, 0, 3),
+  (4, 8, 1, 0, 0, 3),
+  (5, 0, 1, 0, 1, 0),
+  (12, 1, 1, 0, 1, 0),
+  (7, 4, 1, 0, 1, 0),
+  (6, 0, 1, 0, 1, 1),
+  (3, 7, 1, 0, 1, 1),
+  (3, 0, 1, 0, 4, 0),
+  (10, 1, 1, 0, 4, 0),
+  (7, 8, 1, 0, 4, 0),
+  (4, 0, 1, 0, 4, 1),
+  (11, 1, 1, 0, 4, 1),
+  (8, 0, 1, 0, 4, 5),
+  (2, 1, 1, 0, 4, 5),
+  (4, 0, 1, 1, 0, 0),
+  (11, 1, 1, 1, 0, 0),
+  (8, 8, 1, 1, 0, 0),
+  (5, 0, 1, 1, 0, 1),
+  (12, 1, 1, 1, 0, 1),
+  (6, 0, 1, 1, 0, 2),
+  (12, 0, 1, 1, 1, 0),
+  (6, 1, 1, 1, 1, 0),
+  (7, 1, 1, 1, 1, 1),
+  (9, 5, 1, 1, 1, 1),
+  (5, 0, 1, 1, 1, 6),
+  (12, 1, 1, 1, 1, 6),
+  (3, 9, 1, 1, 1, 6),
+  (7, 0, 1, 1, 2, 0),
+  (4, 7, 1, 1, 2, 0),
+  (8, 0, 1, 1, 2, 1),
+  (2, 1, 1, 1, 2, 1),
+  (10, 0, 1, 1, 2, 3),
+  (4, 1, 1, 1, 2, 3),
+  (6, 5, 1, 1, 2, 3)
+]
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+/-- If 13 is repeated in an equality case, the restrictions through 11
+and the prefix congruence modulo 13 leave exactly these 73 profiles.
+Tuple order is (v₁₃, v₁₁, v₂, v₃, v₅, v₇). -/
+theorem thirteen_repeated_exponents
+    (e2 e3 e5 e7 e11 e13 tail quotient : Nat)
+    (h2 : e2 ≤ 1) (h3 : e3 ≤ 1) (h5bound : e5 < 5)
+    (h7bound : e7 < 7) (h11bound : e11 < 11)
+    (h13lo : 2 ≤ e13) (h13hi : e13 < 13)
+    (h5 : 2 ≤ e5 →
+      (e5 = 2 ∧ e2 = 1 ∧ e3 = 1) ∨
+      (e5 = 3 ∧ e2 = 0 ∧ e3 = 1) ∨
+      (e5 = 4 ∧ e2 = 1 ∧ e3 = 0))
+    (h7 : 2 ≤ e7 →
+      (e7 = 2 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 0) ∨
+      (e7 = 3 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 1) ∨
+      (e7 = 3 ∧ e2 = 1 ∧ e3 = 0 ∧ e5 = 0) ∨
+      (e7 = 3 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 2) ∨
+      (e7 = 4 ∧ e2 = 0 ∧ e3 = 0 ∧ e5 = 1) ∨
+      (e7 = 4 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 3) ∨
+      (e7 = 5 ∧ e2 = 1 ∧ e3 = 0 ∧ e5 = 4) ∨
+      (e7 = 6 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 0) ∨
+      (e7 = 6 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 1))
+    (h11 : 2 ≤ e11 → (e11, e2, e3, e5, e7) ∈ elevenPatterns)
+    (h : e2 + 2 * e3 + 6 * e5 + 30 * e7 + 210 * e11 +
+        2310 * e13 + 13 * tail = 13 * quotient) :
+    (e13, e11, e2, e3, e5, e7) ∈ thirteenPatterns := by
+  have hmod :
+      (e2 + 2 * e3 + 6 * e5 + 30 * e7 + 210 * e11 +
+        2310 * e13) % 13 = 0 := by
+    have hprefix :=
+      prefix_residue 13
+        (e2 + 2 * e3 + 6 * e5 + 30 * e7 + 210 * e11)
+        2310 e13 tail
+    rw [Nat.mul_comm e13 2310, h] at hprefix
+    simpa using hprefix.symm
+  have he2 : e2 = 0 ∨ e2 = 1 := by omega
+  have he3 : e3 = 0 ∨ e3 = 1 := by omega
+  have he5 : e5 = 0 ∨ e5 = 1 ∨ e5 = 2 ∨ e5 = 3 ∨ e5 = 4 := by omega
+  have he7 :
+      e7 = 0 ∨ e7 = 1 ∨ e7 = 2 ∨ e7 = 3 ∨ e7 = 4 ∨ e7 = 5 ∨ e7 = 6 := by
+    omega
+  have he11 : e11 = 0 ∨ e11 = 1 ∨ 2 ≤ e11 := by omega
+  have he13 :
+      e13 = 2 ∨ e13 = 3 ∨ e13 = 4 ∨ e13 = 5 ∨ e13 = 6 ∨
+      e13 = 7 ∨ e13 = 8 ∨ e13 = 9 ∨ e13 = 10 ∨ e13 = 11 ∨ e13 = 12 := by
+    omega
+  rcases he11 with rfl | rfl | he11
+  · rcases he2 with rfl | rfl <;>
+      rcases he3 with rfl | rfl <;>
+      rcases he5 with rfl | rfl | rfl | rfl | rfl <;>
+      rcases he7 with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      rcases he13 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp_all [thirteenPatterns]
+  · rcases he2 with rfl | rfl <;>
+      rcases he3 with rfl | rfl <;>
+      rcases he5 with rfl | rfl | rfl | rfl | rfl <;>
+      rcases he7 with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      rcases he13 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp_all [thirteenPatterns]
+  · have h11profile := h11 he11
+    rcases he13 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp_all [elevenPatterns, thirteenPatterns]
+
 end A400171
