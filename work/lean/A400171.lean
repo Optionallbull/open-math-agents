@@ -35,4 +35,41 @@ theorem five_repeated_exponents (s2 s3 exponent tail quotient : Nat)
   rcases hs2 with rfl | rfl <;> rcases hs3 with rfl | rfl <;>
     rcases hexp with rfl | rfl | rfl <;> simp_all
 
+
+/-- In an equality case, if 7 is repeated, the prefix congruences at 3, 5,
+and 7 leave exactly nine possible exponent patterns below and at 7.
+The tuple order in each case is (v₇, v₂, v₃, v₅). -/
+theorem seven_repeated_exponents
+    (e2 e3 e5 e7 tail quotient : Nat)
+    (h2 : e2 ≤ 1) (h3 : e3 ≤ 1) (h5bound : e5 < 5)
+    (h7lo : 2 ≤ e7) (h7hi : e7 < 7)
+    (h5 : 2 ≤ e5 →
+      (e5 = 2 ∧ e2 = 1 ∧ e3 = 1) ∨
+      (e5 = 3 ∧ e2 = 0 ∧ e3 = 1) ∨
+      (e5 = 4 ∧ e2 = 1 ∧ e3 = 0))
+    (h : e2 + 2 * e3 + 6 * e5 + 30 * e7 + 7 * tail = 7 * quotient) :
+    (e7 = 2 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 0) ∨
+    (e7 = 3 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 1) ∨
+    (e7 = 3 ∧ e2 = 1 ∧ e3 = 0 ∧ e5 = 0) ∨
+    (e7 = 3 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 2) ∨
+    (e7 = 4 ∧ e2 = 0 ∧ e3 = 0 ∧ e5 = 1) ∨
+    (e7 = 4 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 3) ∨
+    (e7 = 5 ∧ e2 = 1 ∧ e3 = 0 ∧ e5 = 4) ∨
+    (e7 = 6 ∧ e2 = 0 ∧ e3 = 1 ∧ e5 = 0) ∨
+    (e7 = 6 ∧ e2 = 1 ∧ e3 = 1 ∧ e5 = 1) := by
+  have hmod : (e2 + 2 * e3 + 6 * e5 + 30 * e7) % 7 = 0 := by
+    have hprefix :=
+      prefix_residue 7 (e2 + 2 * e3 + 6 * e5) 30 e7 tail
+    rw [Nat.mul_comm e7 30, h] at hprefix
+    simpa using hprefix.symm
+  have he2 : e2 = 0 ∨ e2 = 1 := by omega
+  have he3 : e3 = 0 ∨ e3 = 1 := by omega
+  have he5 : e5 = 0 ∨ e5 = 1 ∨ e5 = 2 ∨ e5 = 3 ∨ e5 = 4 := by omega
+  have he7 : e7 = 2 ∨ e7 = 3 ∨ e7 = 4 ∨ e7 = 5 ∨ e7 = 6 := by omega
+  rcases he2 with rfl | rfl <;>
+    rcases he3 with rfl | rfl <;>
+    rcases he5 with rfl | rfl | rfl | rfl | rfl <;>
+    rcases he7 with rfl | rfl | rfl | rfl | rfl <;>
+    simp_all
+
 end A400171
