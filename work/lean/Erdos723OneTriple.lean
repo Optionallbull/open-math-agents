@@ -2,6 +2,8 @@ import Std
 
 namespace Erdos723OneTriple
 
+/- This file kernel-checks only the finite ten-point subcase, not Erdos 723 itself. -/
+
 /-- Number of selected points among the ten labels `0, ..., 9`. -/
 def pointCount (mask : Nat) : Nat :=
   (List.range 10).countP fun i => mask.testBit i
