@@ -16,6 +16,42 @@ theorem derivative_residue (p exponent cofactor tail : Nat) :
       (exponent * cofactor) % p := by
   simpa using prefix_residue p 0 cofactor exponent tail
 
+
+/-- If a weight has an explicit inverse modulo p, two prefix congruences
+with exponents in the canonical range determine the same exponent. -/
+theorem prefix_exponent_unique
+    (p earlier weight inverse e f : Nat)
+    (hp : 0 < p) (he : e < p) (hf : f < p)
+    (hinv : (weight * inverse) % p = 1)
+    (heq : (earlier + e * weight) % p = 0)
+    (hfq : (earlier + f * weight) % p = 0) :
+    e = f := by
+  have heq' : (earlier % p + (e * weight) % p) % p = 0 := by
+    simpa only [Nat.add_mod] using heq
+  have hfq' : (earlier % p + (f * weight) % p) % p = 0 := by
+    simpa only [Nat.add_mod] using hfq
+  have ha : earlier % p < p := Nat.mod_lt earlier hp
+  have hew : (e * weight) % p < p := Nat.mod_lt (e * weight) hp
+  have hfw : (f * weight) % p < p := Nat.mod_lt (f * weight) hp
+  have hweighted : (e * weight) % p = (f * weight) % p := by
+    omega
+  have cancel (x : Nat) (hx : x < p) :
+      (((x * weight) % p) * inverse) % p = x := by
+    calc
+      (((x * weight) % p) * inverse) % p =
+          (((x * weight) % p) * (inverse % p)) % p := by
+            rw [Nat.mul_mod]
+            simp only [Nat.mod_mod]
+      _ = (x * weight * inverse) % p := by
+            exact (Nat.mul_mod (x * weight) inverse p).symm
+      _ = (x * (weight * inverse)) % p := by rw [Nat.mul_assoc]
+      _ = ((x % p) * ((weight * inverse) % p)) % p := by
+            exact Nat.mul_mod x (weight * inverse) p
+      _ = x := by simp [hinv, Nat.mod_eq_of_lt hx]
+  have hc := congrArg (fun n => (n * inverse) % p) hweighted
+  rw [cancel e he, cancel f hf] at hc
+  exact hc
+
 theorem three_cannot_repeat (earlier tail quotient : Nat) (he : earlier ≤ 1) :
     earlier + 4 + 3 * tail ≠ 3 * quotient := by
   omega
