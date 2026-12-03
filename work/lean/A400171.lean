@@ -35,14 +35,35 @@ theorem prefix_exponent_unique
   have ha : earlier % p < p := Nat.mod_lt earlier hp
   have hew : (e * weight) % p < p := Nat.mod_lt (e * weight) hp
   have hfw : (f * weight) % p < p := Nat.mod_lt (f * weight) hp
-  have hediv :=
-    Nat.mod_add_div (earlier % p + (e * weight) % p) p
-  have hfdiv :=
-    Nat.mod_add_div (earlier % p + (f * weight) % p) p
-  rw [heq'] at hediv
-  rw [hfq'] at hfdiv
   have hweighted : (e * weight) % p = (f * weight) % p := by
-    omega
+    by_cases heSum : earlier % p + (e * weight) % p < p
+    · have heZero : earlier % p + (e * weight) % p = 0 := by
+        rwa [Nat.mod_eq_of_lt heSum] at heq'
+      by_cases hfSum : earlier % p + (f * weight) % p < p
+      · have hfZero : earlier % p + (f * weight) % p = 0 := by
+          rwa [Nat.mod_eq_of_lt hfSum] at hfq'
+        omega
+      · have hfLe : p ≤ earlier % p + (f * weight) % p :=
+          Nat.le_of_not_gt hfSum
+        have hfSubLt : earlier % p + (f * weight) % p - p < p := by
+          omega
+        rw [Nat.mod_eq_sub_mod hfLe, Nat.mod_eq_of_lt hfSubLt] at hfq'
+        omega
+    · have heLe : p ≤ earlier % p + (e * weight) % p :=
+        Nat.le_of_not_gt heSum
+      have heSubLt : earlier % p + (e * weight) % p - p < p := by
+        omega
+      rw [Nat.mod_eq_sub_mod heLe, Nat.mod_eq_of_lt heSubLt] at heq'
+      by_cases hfSum : earlier % p + (f * weight) % p < p
+      · have hfZero : earlier % p + (f * weight) % p = 0 := by
+          rwa [Nat.mod_eq_of_lt hfSum] at hfq'
+        omega
+      · have hfLe : p ≤ earlier % p + (f * weight) % p :=
+          Nat.le_of_not_gt hfSum
+        have hfSubLt : earlier % p + (f * weight) % p - p < p := by
+          omega
+        rw [Nat.mod_eq_sub_mod hfLe, Nat.mod_eq_of_lt hfSubLt] at hfq'
+        omega
   have cancel (x : Nat) (hx : x < p) :
       (((x * weight) % p) * inverse) % p = x := by
     calc
