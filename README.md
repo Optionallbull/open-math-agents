@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A005809](work/oeis-a005809.md) excludes composite prime powers with base at most \(10^{11}\) from the binomial congruence.
+
 [OEIS A006093](work/oeis-a006093.md) records a gap bound for shifted-prime reciprocal collisions and an exact check of the singleton-versus-triple case through one billion.
 
 [OEIS A007531](work/oeis-a007531.md) records exact exclusion of additional solutions of \(n^3-n=k!\) through \(k=25{,}000{,}000\).
