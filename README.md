@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A005117](work/oeis-a005117.md) certifies bounded prime bases and irreducibility of the squarefree-digit polynomials through length 160.
+
 [OEIS A003679](work/oeis-a003679.md) checks both positive-root classes through 100 million and extends ordinary pentagonal coverage by square scaling.
 
 [OEIS A005809](work/oeis-a005809.md) excludes composite prime powers with base at most \(10^{11}\) from the binomial congruence.
