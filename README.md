@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A005259](work/oeis-a005259.md) certifies irreducibility of the Apéry polynomials through degree 1,000 using exact integer factorization.
+
 [OEIS A007921](work/oeis-a007921.md) verifies all even prime differences through one billion with smaller prime at most 1,481.
 
 [OEIS A005528](work/oeis-a005528.md) gives exact Størmer counts below 100 million.
