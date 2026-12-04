@@ -5,7 +5,7 @@
 
 int main(int argc, char** argv) {
     const std::int64_t bound = argc == 2 ? std::stoll(argv[1]) : 1000000000;
-    if (bound < 2 || bound > 1000000000) return 2;
+    if (bound < 2 || bound > 10000000000LL) return 2;
     // At most 1 + (bound - 1) / 2 primes are <= bound, including 2.
     const std::int64_t sieve_limit = bound + 1 + (bound - 1) / 2;
     std::vector<bool> composite(sieve_limit / 2 + 1);
