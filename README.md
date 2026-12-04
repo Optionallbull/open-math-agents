@@ -20,7 +20,9 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
-[OEIS A007504](work/oeis-a007504.md) is the active problem. The packed verifier checks all three representation claims through one billion.
+[OEIS A007531](work/oeis-a007531.md) records exact exclusion of additional solutions of \(n^3-n=k!\) through \(k=25{,}000{,}000\).
+
+[OEIS A007504](work/oeis-a007504.md) records exact coverage for all three representation claims through one billion.
 
 [OEIS A002893](work/oeis-a002893.md) records mixed-degree families and exact factorization through degree 750. [Erdős 835](work/erdos-835-johnson.md) records prime-order symmetry exclusions for Johnson-graph colorings. [OEIS A000720](work/oeis-a000720.md) records short-width exclusions for the second Hardy–Littlewood conjecture. [OEIS A001223](work/oeis-a001223.md) records prime-gap ratio witnesses at prescribed lags.
 
