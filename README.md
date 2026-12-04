@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A105210](work/oeis-a105210.md) bounds how far back a predecessor in a Cormier–Selfridge orbit can lie, with one explicitly identified exception.
+
 [OEIS A113609](work/oeis-a113609.md) excludes pairs of proper prime powers two apart for \(10^{45}<q\le10^{61}\), using exact computations and the published square-case bounds.
 
 [OEIS A045575](work/oeis-a045575.md) verifies the largest decimal terms through 10,000 digits and gives two gap bounds that narrow the remaining cases.
