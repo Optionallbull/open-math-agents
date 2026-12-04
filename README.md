@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A028870](work/oeis-a028870.md) counts prime values of \(k^2-2\) through \(k=50{,}000{,}000\) and proves the existence of arbitrarily long composite intervals.
+
 [OEIS A014688](work/oeis-a014688.md) counts prime terms \(p_n+n\) and classifies the longest composite run for \(p_n\le10^{10}\).
 
 [OEIS A020700](work/oeis-a020700.md) verifies 897 matches in the prime-linear subfamily through parameter ten million and gives a lower bound on the smaller factor of a semiprime match.
