@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A001146](work/oeis-a001146.md) bounds odd prime powers in the orders at composite successor moduli and excludes a new range of prime odd parts.
+
 [OEIS A001157](work/oeis-a001157.md) gives sharper necessary conditions for a collision of reciprocal divisor sums when prime exponents agree.
 
 [OEIS A105210](work/oeis-a105210.md) checks five Cormier–Selfridge orbits for shared terms through \(10^{45}\) and gives bounds on their one- and two-step predecessors.
