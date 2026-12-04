@@ -4,12 +4,34 @@
 from collections import Counter
 from fractions import Fraction as F
 from functools import lru_cache
-from math import isqrt
 from time import perf_counter
 
 @lru_cache(maxsize=500_000)
 def is_prime(n):
-    return n == 2 or n >= 3 and n % 2 and all(n % d for d in range(3, isqrt(n) + 1, 2))
+    """Deterministic Miller--Rabin for every candidate below 2^64."""
+    assert n < 2**64
+    small = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
+    if n in small:
+        return True
+    if n < 2 or any(n % p == 0 for p in small):
+        return False
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for a in (2, 325, 9375, 28178, 450775, 9780504, 1795265022):
+        if a % n == 0:
+            continue
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
 
 @lru_cache(maxsize=500_000)
 def local(p, e):
@@ -41,11 +63,45 @@ def upper_cut(remaining, upper, phi, lo):
     while hi_cut(upper, phi, hi, remaining): lo, hi = hi, 2*hi
     return lower_bound(lo, hi, lambda p: not hi_cut(upper, phi, p, remaining))-1
 
+def support_possible(primes):
+    """Necessary divisibility test independent of the even exponents."""
+    for p in primes:
+        odd_part = (p - 1) // ((p - 1) & -(p - 1))
+        if not any(q != p and pow(q, odd_part, p) == 1 for q in primes):
+            return False
+    return True
+
+def exponent_state_possible(rows):
+    """Necessary divisibility test once the complete support is known."""
+    for p, _, _ in rows:
+        possible = False
+        odd_part = (p - 1) // ((p - 1) & -(p - 1))
+        for q, e, fixed in rows:
+            if q == p:
+                continue
+            if not fixed:
+                if pow(q, odd_part, p) == 1:
+                    possible = True
+                    break
+            elif q % p == 1:
+                if (e + 1) % p == 0:
+                    possible = True
+                    break
+            elif pow(q, e + 1, p) == 1:
+                possible = True
+                break
+        if not possible:
+            return False
+    return True
+
 def solve(factor_count):
     stats, solutions = Counter(), []
     def visit(rows, lower, upper, phi):
         stats['visit'] += 1
         remaining = factor_count-len(rows)
+        if not remaining and not exponent_state_possible(rows):
+            stats['exponent_state_impossible'] += 1
+            return
         target = 1+phi
         if lower > target or remaining and lower == target:
             stats['prune_positive'] += 1
@@ -69,6 +125,11 @@ def solve(factor_count):
             if remaining != 1 or cutoff-low <= 40 or all(fixed for _,_,fixed in rows):
                 for p in range(low | 1, cutoff+1, 2):
                     if is_prime(p):
+                        if remaining == 1 and not support_possible(
+                            tuple(q for q, _, _ in rows) + (p,)
+                        ):
+                            stats['support_impossible'] += 1
+                            continue
                         limit = F(p,p-1)
                         visit(rows+((p,2,False),), lower*local(p,2), upper*limit, phi/limit)
                 return
