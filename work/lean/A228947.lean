@@ -48,4 +48,9 @@ theorem mod_five_product_bound :
   rw [first_mod_five]
   decide +kernel
 
+#print axioms ratio_obstruction
+#print axioms harmonic_24_bounds
+#print axioms first_mod_five
+#print axioms mod_five_product_bound
+
 end A228947
