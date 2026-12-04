@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A005528](work/oeis-a005528.md) gives exact Størmer counts below 100 million.
+
 [OEIS A006318](work/oeis-a006318.md) gives exact finite-field irreducibility witnesses for Schröder polynomials in degrees 701 through 720.
 
 [OEIS A005385](work/oeis-a005385.md) checks the safe-prime interval conjecture through five billion.
