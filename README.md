@@ -20,7 +20,7 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
-[OEIS A002893](work/oeis-a002893.md) is the active problem. The current results cover odd prime-power degrees with a non-Wieferich base prime, and give two Newton-polygon certificates for the exceptional bases 1093 and 3511.
+[OEIS A002893](work/oeis-a002893.md) is the active problem. The current results include a Frobenius criterion for mixed degrees, with five certified families, and Newton-polygon certificates for the exceptional bases 1093 and 3511.
 
 [OEIS A003277](work/oeis-a003277.md) records Daniel Larsen's mathematical resolution and its match to the exact Left to Solve statement. The repository's Lean result covers the base case.
 
