@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A003679](work/oeis-a003679.md) checks both positive-root classes through 100 million and extends ordinary pentagonal coverage by square scaling.
+
 [OEIS A005809](work/oeis-a005809.md) excludes composite prime powers with base at most \(10^{11}\) from the binomial congruence.
 
 [OEIS A006093](work/oeis-a006093.md) records a gap bound for shifted-prime reciprocal collisions and an exact check of the singleton-versus-triple case through one billion.
