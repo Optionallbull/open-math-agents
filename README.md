@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A006318](work/oeis-a006318.md) gives exact finite-field irreducibility witnesses for Schröder polynomials in degrees 701 through 720.
+
 [OEIS A005385](work/oeis-a005385.md) checks the safe-prime interval conjecture through five billion.
 
 [OEIS A005117](work/oeis-a005117.md) certifies bounded prime bases and irreducibility of the squarefree-digit polynomials through length 160.
