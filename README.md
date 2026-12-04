@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A001157](work/oeis-a001157.md) gives sharper necessary conditions for a collision of reciprocal divisor sums when prime exponents agree.
+
 [OEIS A105210](work/oeis-a105210.md) checks five Cormier–Selfridge orbits for shared terms through \(10^{45}\) and gives bounds on their one- and two-step predecessors.
 
 [OEIS A113609](work/oeis-a113609.md) excludes pairs of proper prime powers two apart for \(10^{45}<q\le10^{61}\), using exact computations and the published square-case bounds.
