@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A016742](work/oeis-a016742.md) proves a Fourier obstruction to translation-developed Hadamard constructions whose signs are constant on punctured lines.
+
 [OEIS A028870](work/oeis-a028870.md) counts prime values of \(k^2-2\) through \(k=50{,}000{,}000\) and proves the existence of arbitrarily long composite intervals.
 
 [OEIS A014688](work/oeis-a014688.md) counts prime terms \(p_n+n\) and classifies the longest composite run for \(p_n\le10^{10}\).
