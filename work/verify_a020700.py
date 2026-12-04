@@ -25,9 +25,10 @@ def factor_sum(value):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("limit", type=int, nargs="?", default=2000000)
+    parser.add_argument("--start", type=int, default=0)
     args = parser.parse_args()
-    if args.limit < 0:
-        parser.error("limit must be nonnegative")
+    if not 0 <= args.start <= args.limit:
+        parser.error("require 0 <= start <= limit")
 
     prime = prime_sieve(6 * args.limit + 5)
     candidates = 0
@@ -35,7 +36,7 @@ if __name__ == "__main__":
     composite_count = 0
     last_t = None
     last_k = None
-    for t in range(args.limit + 1):
+    for t in range(args.start, args.limit + 1):
         p, q = 4 * t + 3, 6 * t + 5
         if not prime[p] or not prime[q]:
             continue
@@ -60,6 +61,6 @@ if __name__ == "__main__":
         assert 2 * q * s == k + 1
         assert 3 + p + sum_r == 1 + 2 + q + sum_s
         last_t, last_k = t, k
-    print(f"t <= {args.limit}: {candidates} prime-linear candidates")
+    print(f"{args.start} <= t <= {args.limit}: {candidates} prime-linear candidates")
     print(f"{four_prime_count} four-prime matches, {composite_count} composite matches")
     print(f"Last match t={last_t}, k={last_k}")

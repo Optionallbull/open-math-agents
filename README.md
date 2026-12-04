@@ -20,7 +20,7 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
-[OEIS A020700](work/oeis-a020700.md) verifies 264 matches in the prime-linear subfamily through parameter two million and gives a residue condition on the four-prime branch.
+[OEIS A020700](work/oeis-a020700.md) verifies 897 matches in the prime-linear subfamily through parameter ten million and gives a lower bound on the smaller factor of a semiprime match.
 
 [OEIS A023037](work/oeis-a023037.md) proves the least Bell-number period for six additional primes by exact arithmetic.
 
