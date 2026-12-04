@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A010048](work/oeis-a010048.md) proves Fibonomial irreducibility in power-of-two degrees and gives an equivalent half-degree criterion in every even degree.
+
 [OEIS A007944](work/oeis-a007944.md) proves a necessary prime-offset condition in Lean and classifies the upper endpoint through one billion.
 
 [OEIS A005259](work/oeis-a005259.md) certifies irreducibility of the Apéry polynomials through degree 1,000 and for 32 infinite families of degrees \(mp^r\).
