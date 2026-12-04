@@ -7,14 +7,22 @@
 #include <gmpxx.h>
 
 int main(int argc, char** argv) {
-    const bool smooth_exponents = argc == 2 && std::string_view(argv[1]) == "--smooth";
-    if (argc != 1 && !smooth_exponents) {
-        std::cerr << "Usage: verify-a113609 [--smooth]\n";
-        return 2;
+    bool smooth_exponents = false;
+    bool extension = false;
+    for (int i = 1; i < argc; ++i) {
+        const std::string_view arg(argv[i]);
+        if (arg == "--smooth") {
+            smooth_exponents = true;
+        } else if (arg == "--extend") {
+            extension = true;
+        } else {
+            std::cerr << "Usage: verify-a113609 [--smooth] [--extend]\n";
+            return 2;
+        }
     }
     mpz_class lower, upper;
-    mpz_ui_pow_ui(lower.get_mpz_t(), 10, 45);
-    mpz_ui_pow_ui(upper.get_mpz_t(), 10, 56);
+    mpz_ui_pow_ui(lower.get_mpz_t(), 10, extension ? 56 : 45);
+    mpz_ui_pow_ui(upper.get_mpz_t(), 10, extension ? 61 : 56);
     const mpz_class cap = upper + 2;
     mpz_class root;
     const unsigned long min_exponent = smooth_exponents ? 9 : 7;
