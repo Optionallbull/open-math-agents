@@ -45,4 +45,27 @@ theorem twice_odd_prime_step (p : Nat) (hp : p % 2 = 1) :
     (2 * p + 1 + (2 + p)) % 6 = 0 := by
   omega
 
+theorem factored_step_bound_at (p s b : Nat) (others : List Nat)
+    (hp : b ≤ p) (hs : b ≤ s) (hothers : ∀ q ∈ others, 2 ≤ q)
+    (hprod : others.prod ≤ s) :
+    b * (p * s + 1 + (p + others.sum)) ≤ (b + 1) * (p * s) + b * (b + 1) := by
+  have hsum := Nat.le_trans (sum_le_prod others hothers) hprod
+  have hscaled := Nat.mul_le_mul_left b hsum
+  have hgap := mul_gap p s b hp hs
+  simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul] at hgap ⊢
+  omega
+
+theorem ordinary_two_step_bound (n m k : Nat)
+    (hm : (2 * m = 3 * n + 6 ∧ 6 * k ≤ 7 * m + 36) ∨
+          (3 * m = 4 * n + 12 ∧ 8 * k ≤ 9 * m + 24) ∨
+          (4 * m = 5 * n + 12 ∧ 3 * k ≤ 4 * m + 12) ∨
+          (5 * m ≤ 6 * n + 30 ∧ 2 * k ≤ 3 * m + 6)) :
+    5 * k ≤ 9 * n + 60 := by
+  rcases hm with h | h | h | h <;> omega
+
+theorem exceptional_two_step_value (n m k : Nat)
+    (hm : 4 * m = 5 * n + 12) (hk : 2 * k = 3 * m + 6) :
+    8 * k = 15 * n + 60 := by
+  omega
+
 end A105210
