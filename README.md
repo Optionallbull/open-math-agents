@@ -20,7 +20,9 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
-[Erdős 364, strong gap bound](work/erdos-364-strong.md) is the active problem. The current result derives a necessary condition on multiplicity-one primitive primes, including at composite indices.
+[OEIS A002893](work/oeis-a002893.md) is the active problem. The current result proves irreducibility at odd prime-power degrees with a non-Wieferich base prime and records exact factorization through degree 150.
+
+[Erdős 364, strong gap bound](work/erdos-364-strong.md) records a necessary condition on multiplicity-one primitive primes, including at composite indices.
 
 [OEIS A000330](work/oeis-a000330.md) records the exact bounded search for the square-pyramidal value 5323. [OEIS A003327](work/oeis-a003327.md) records positive-cube witnesses for one million consecutive integers. [OEIS A003277](work/oeis-a003277.md) records the Lean-checked base case of Michon's conjecture. [OEIS A228947](work/oeis-a228947.md) records the exact exclusion through five distinct prime factors and the unfinished six-factor search. [OEIS A007504](work/oeis-a007504.md) records the exact search through 100 million.
 
