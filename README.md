@@ -20,12 +20,14 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
-[OEIS A002893](work/oeis-a002893.md) is the active problem. The current results include a Frobenius criterion for mixed degrees, with five certified families, and Newton-polygon certificates for the exceptional bases 1093 and 3511.
+[OEIS A007504](work/oeis-a007504.md) is the active problem. The packed verifier checks all three representation claims through one billion.
+
+[OEIS A002893](work/oeis-a002893.md) records mixed-degree families and exact factorization through degree 750. [Erdős 835](work/erdos-835-johnson.md) records prime-order symmetry exclusions for Johnson-graph colorings. [OEIS A000720](work/oeis-a000720.md) records short-width exclusions for the second Hardy–Littlewood conjecture. [OEIS A001223](work/oeis-a001223.md) records prime-gap ratio witnesses at prescribed lags.
 
 [OEIS A003277](work/oeis-a003277.md) records Daniel Larsen's mathematical resolution and its match to the exact Left to Solve statement. The repository's Lean result covers the base case.
 
 [Erdős 364, strong gap bound](work/erdos-364-strong.md) records a necessary condition on multiplicity-one primitive primes, including at composite indices.
 
-[OEIS A000330](work/oeis-a000330.md) records the exact bounded search for the square-pyramidal value 5323. [OEIS A003327](work/oeis-a003327.md) records positive-cube witnesses for one million consecutive integers. [OEIS A228947](work/oeis-a228947.md) records the exact exclusion through five distinct prime factors and the unfinished six-factor search. [OEIS A007504](work/oeis-a007504.md) records the exact search through 100 million.
+[OEIS A000330](work/oeis-a000330.md) records the exact bounded search for the square-pyramidal value 5323. [OEIS A003327](work/oeis-a003327.md) records positive-cube witnesses for one million consecutive integers. [OEIS A228947](work/oeis-a228947.md) records the exact exclusion through five distinct prime factors and the unfinished six-factor search.
 
 [OEIS A283806](work/oeis-a283806.md) records a reduction on covering periods. The prior [OEIS A400171](work/oeis-a400171.md) investigation records its valuation-sieve limit and exact bounds. The completed endpoint of the previous local branch is recorded for [Erdős 723, the order-12 projective-plane problem](work/erdos-723-eq12.md). Earlier work is recorded for [OEIS A265099](work/oeis-a265099.md), [MathOverflow 330620](work/mo-330620.md), [OEIS A234246, conjecture 2](work/oeis-a234246.md), [OEIS A234642](work/oeis-a234642.md), [OEIS A217785, conjecture 4](work/oeis-a217785.md), [OEIS A210186](work/oeis-a210186.md), [OEIS A108866](work/oeis-a108866.md), [OEIS A232616, conjecture 3](work/oeis-a232616.md), [OEIS A055487](work/oeis-a055487.md), [OEIS A166944](work/oeis-a166944.md), [OEIS A000009](work/oeis-a000009.md), [Erdős 151, K₄-free case](work/erdos-151.md), [OEIS A363285](work/oeis-a363285.md), [OEIS A087207](work/oeis-a087207.md), [OEIS A235334](work/oeis-a235334.md) and [OEIS A023887](work/oeis-a023887.md). Commits in this personal repository stay here. Left to Solve's official queue checks pull requests opened against the upstream project.

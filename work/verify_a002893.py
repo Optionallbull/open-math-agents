@@ -3,15 +3,22 @@
 
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from math import comb
 
-from sympy import Poly, ZZ, symbols
-
-
-def check_degree(n):
-    x = symbols("x")
+def check_degree(n, backend="sympy"):
     # These coefficients are in descending degree for x^n g_n(1/x).
     coefficients = [comb(n, k)**2 * comb(2*k, k) for k in range(n + 1)]
+    if backend == "flint":
+        from flint import fmpz_poly
+
+        reciprocal = fmpz_poly(coefficients[::-1])
+        unit, factors = reciprocal.factor()
+        return n, unit == 1 and factors == [(reciprocal, 1)]
+
+    from sympy import Poly, ZZ, symbols
+
+    x = symbols("x")
     reciprocal = Poly.from_list(coefficients, gens=x, domain=ZZ)
     return n, reciprocal.is_irreducible
 
@@ -19,17 +26,21 @@ def check_degree(n):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("bound", type=int)
+    parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--backend", choices=("sympy", "flint"), default="sympy")
     args = parser.parse_args()
-    if args.bound < 1 or args.jobs < 1:
-        parser.error("bound and jobs must be positive")
+    if not 1 <= args.start <= args.bound or args.jobs < 1:
+        parser.error("require 1 <= start <= bound and positive jobs")
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        for n, irreducible in pool.map(check_degree, range(1, args.bound + 1)):
+        jobs = pool.map(partial(check_degree, backend=args.backend),
+                        range(args.start, args.bound + 1))
+        for n, irreducible in jobs:
             if not irreducible:
                 raise SystemExit(f"reducible polynomial at n={n}")
             if n % 10 == 0:
                 print(f"checked through n={n}", flush=True)
-    print(f"exact factorization confirmed every n from 1 through {args.bound}")
+    print(f"{args.backend} exact factorization confirmed n = {args.start} through {args.bound}")
 
 
 if __name__ == "__main__":
