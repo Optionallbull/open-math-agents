@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A023037](work/oeis-a023037.md) proves the least Bell-number period for six additional primes by exact arithmetic.
+
 [OEIS A010048](work/oeis-a010048.md) proves Fibonomial irreducibility in power-of-two degrees and gives an equivalent half-degree criterion in every even degree.
 
 [OEIS A007944](work/oeis-a007944.md) proves a necessary prime-offset condition in Lean and classifies the upper endpoint through one billion.
