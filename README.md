@@ -20,9 +20,9 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
-[OEIS A003277](work/oeis-a003277.md) is the active problem. The current result gives a bound for fixed-divisor linear families of Carmichael numbers.
+[OEIS A002893](work/oeis-a002893.md) is the active problem. The current results cover odd prime-power degrees with a non-Wieferich base prime, and give two Newton-polygon certificates for the exceptional bases 1093 and 3511.
 
-[OEIS A002893](work/oeis-a002893.md) records irreducibility at odd prime-power degrees with a non-Wieferich base prime and exact factorization through degree 150.
+[OEIS A003277](work/oeis-a003277.md) records Daniel Larsen's mathematical resolution and its match to the exact Left to Solve statement. The repository's Lean result covers the base case.
 
 [Erdős 364, strong gap bound](work/erdos-364-strong.md) records a necessary condition on multiplicity-one primitive primes, including at composite indices.
 
