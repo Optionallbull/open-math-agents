@@ -5,9 +5,12 @@ from math import comb
 from flint import fmpz_poly
 
 
+def reciprocal_coefficients(n):
+    return [(comb(n, k) * comb(n + k, k)) ** 2 for k in range(n, -1, -1)]
+
+
 def check_degree(n):
-    coefficients = [(comb(n, k) * comb(n + k, k)) ** 2 for k in range(n, -1, -1)]
-    reciprocal = fmpz_poly(coefficients)
+    reciprocal = fmpz_poly(reciprocal_coefficients(n))
     unit, factors = reciprocal.factor()
     return n, unit == 1 and factors == [(reciprocal, 1)]
 
