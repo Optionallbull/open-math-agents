@@ -26,7 +26,7 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 [OEIS A113213](work/oeis-a113213.md) strengthens a lower bound on symmetric prime offsets and checks the smoother covering construction through two million offsets.
 
-[OEIS A117545](work/oeis-a117545.md) certifies least prime cyclotomic indices for every base from 2,049 through 4,096.
+[OEIS A117545](work/oeis-a117545.md) certifies prime cyclotomic indices for every base from 2,049 through 8,192 except 6,592 and 7,309, which are composite through index 400.
 
 [OEIS A115366](work/oeis-a115366.md) counts prime values of \(k^2+3k+1\) in each residue class modulo 1,045 through \(k=10^9\).
 
