@@ -20,6 +20,8 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
+[OEIS A117545](work/oeis-a117545.md) certifies least prime cyclotomic indices for 2,045 bases from 2,049 through 4,096.
+
 [OEIS A115366](work/oeis-a115366.md) counts prime values of \(k^2+3k+1\) in each residue class modulo 1,045 through \(k=10^9\).
 
 [OEIS A001146](work/oeis-a001146.md) bounds odd prime powers in the orders at composite successor moduli and excludes a new range of prime odd parts.
