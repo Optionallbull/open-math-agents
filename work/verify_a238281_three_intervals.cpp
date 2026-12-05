@@ -69,8 +69,8 @@ struct Witness {
 
 int main() {
     constexpr unsigned first_n = 40'001;
-    constexpr unsigned last_n = 100'000;
-    constexpr U64 limit = 20'000'000'000;
+    constexpr unsigned last_n = 120'000;
+    constexpr U64 limit = 40'000'000'000;
     constexpr unsigned small_limit = 2'000'000;
     static_assert(U64{small_limit} * small_limit >= limit + 127);
     const std::vector<unsigned> primes = small_primes(small_limit);
