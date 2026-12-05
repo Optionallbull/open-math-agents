@@ -5,7 +5,7 @@
 using Wide = unsigned __int128;
 using Integer = std::uint64_t;
 
-constexpr Integer limit = 1'000'000'000'000'000'000;
+constexpr Integer limit = 2'000'000'000'000'000'000;
 constexpr Wide polynomial_limit = Wide{limit} * limit + 3 * Wide{limit} + 1;
 
 static bool power_at_most(Integer base, unsigned exponent) {
