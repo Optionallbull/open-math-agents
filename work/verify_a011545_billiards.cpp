@@ -8,7 +8,7 @@
 #include <mpfr.h>
 
 int main() {
-    constexpr std::size_t last_exponent = 20'000'000;
+    constexpr std::size_t last_exponent = 50'000'000;
     constexpr std::size_t window = 12;
     constexpr std::size_t digits = 1 + last_exponent + window;
     constexpr mpfr_prec_t precision = 4 * digits + 64;

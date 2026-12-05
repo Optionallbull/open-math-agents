@@ -20,7 +20,7 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
-[OEIS A011545, conjecture 2](work/oeis-a011545.md) certifies the billiards interval through exponent twenty million using directed rounding.
+[OEIS A011545, conjecture 2](work/oeis-a011545.md) certifies the billiards interval through exponent fifty million using directed rounding.
 
 [OEIS A238281, conjecture 3](work/oeis-a238281.md) verifies three equal adjacent prime counts for 80,000 additional interval widths through 120,000.
 
