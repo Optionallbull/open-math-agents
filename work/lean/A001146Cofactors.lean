@@ -29,4 +29,21 @@ theorem quadratic_cofactor_bound (D h a b : Nat)
   have hab := add_le_mul_add_one a b ha hb
   omega
 
+def cofactorResidueCount (t : Nat) : Nat :=
+  (List.range 8).foldl (fun total a =>
+    total + ((List.range 8).filter fun b =>
+      (a + b) % 8 == (4 * t) % 8 && (a * b + t) % 8 == 0).length) 0
+
+theorem cofactorResidues :
+    (List.range 8).map cofactorResidueCount = [2, 0, 0, 0, 2, 4, 0, 0] := by
+  decide +kernel
+
+theorem quadratic_cofactor_bound_height_four (D h a b t : Nat)
+    (ha : 0 < a) (hb : 0 < b) (ht : 4 ≤ t)
+    (hs : a + b = D * t) (hprod : h * h = a * b + t) :
+    4 * D + 3 ≤ h * h := by
+  have hlarge := Nat.mul_le_mul_left D ht
+  have hab := add_le_mul_add_one a b ha hb
+  omega
+
 end A001146
