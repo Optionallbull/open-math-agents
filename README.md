@@ -20,7 +20,7 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 ## Current problem
 
-[OEIS A113213](work/oeis-a113213.md) proves a lower bound on symmetric prime offsets for an unbounded set of powers of two.
+[OEIS A113213](work/oeis-a113213.md) strengthens a lower bound on symmetric prime offsets by choosing covering primes with smoother predecessors.
 
 [OEIS A117545](work/oeis-a117545.md) certifies least prime cyclotomic indices for every base from 2,049 through 4,096.
 
