@@ -69,7 +69,7 @@ def verify(bound, factors, choose_endpoint):
 
 
 if __name__ == "__main__":
-    bounds = (1000, 10_000, 100_000, 1_000_000)
+    bounds = (1000, 10_000, 100_000, 1_000_000, 2_000_000)
     factors = smallest_factors(max(bounds) + 2)
     print("bound,selection,divisors,divisors_above_sqrt,period_bits,exponent_bits")
     for bound in bounds:

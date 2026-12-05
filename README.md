@@ -24,7 +24,7 @@ After setup, run `bash tools/check-submissions.sh <id>` to verify one candidate,
 
 [OEIS A238281, conjecture 3](work/oeis-a238281.md) verifies three equal adjacent prime counts for 80,000 additional interval widths through 120,000.
 
-[OEIS A113213](work/oeis-a113213.md) strengthens a lower bound on symmetric prime offsets by choosing covering primes with smoother predecessors.
+[OEIS A113213](work/oeis-a113213.md) strengthens a lower bound on symmetric prime offsets and checks the smoother covering construction through two million offsets.
 
 [OEIS A117545](work/oeis-a117545.md) certifies least prime cyclotomic indices for every base from 2,049 through 4,096.
 
